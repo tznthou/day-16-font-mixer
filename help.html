@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Font Mixer 字型調酒師 - 使用說明">
+  <title>說明文件 | Font Mixer 字型調酒師</title>
+
+  <!-- Google Fonts Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Help Page Specific Styles */
+    .help-container {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .help-header {
+      text-align: center;
+      padding: var(--space-2xl) 0;
+      border-bottom: 1px solid var(--bg-card);
+      margin-bottom: var(--space-2xl);
+    }
+
+    .help-header h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      letter-spacing: 0.05em;
+      color: var(--neon-cyan);
+      margin-bottom: var(--space-md);
+    }
+
+    .help-intro {
+      font-size: 1.125rem;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      font-style: italic;
+    }
+
+    .help-section {
+      margin-bottom: var(--space-2xl);
+    }
+
+    .help-section h2 {
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 1.25rem;
+      color: var(--neon-yellow);
+      margin-bottom: var(--space-md);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .help-section h2::before {
+      content: '';
+      display: inline-block;
+      width: 4px;
+      height: 1.25rem;
+      background: var(--neon-yellow);
+      border-radius: 2px;
+    }
+
+    .help-section p {
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: var(--space-md);
+    }
+
+    .help-section ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .help-section li {
+      padding: var(--space-sm) 0;
+      padding-left: var(--space-lg);
+      position: relative;
+      color: var(--text-secondary);
+    }
+
+    .help-section li::before {
+      content: '🍸';
+      position: absolute;
+      left: 0;
+      font-size: 0.875rem;
+    }
+
+    .recipe-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .recipe-item {
+      background: var(--bg-secondary);
+      border-radius: var(--radius-md);
+      padding: var(--space-md);
+    }
+
+    .recipe-item strong {
+      color: var(--text-primary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .recipe-item span {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .preview-note {
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: rgba(155, 93, 229, 0.1);
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      font-style: italic;
+    }
+
+    .warning-box {
+      background: rgba(254, 228, 64, 0.1);
+      border: 1px solid rgba(254, 228, 64, 0.3);
+      border-radius: var(--radius-md);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .warning-box p {
+      color: var(--neon-yellow);
+      margin: 0;
+      font-size: 0.875rem;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--gradient-neon);
+      border-radius: var(--radius-lg);
+      color: white;
+      font-weight: 600;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+      text-decoration: none;
+    }
+
+    .back-link:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-neon);
+      color: white;
+    }
+
+    .help-footer {
+      text-align: center;
+      padding: var(--space-2xl) 0;
+      border-top: 1px solid var(--bg-card);
+      margin-top: var(--space-2xl);
+    }
+
+    .signature {
+      margin-top: var(--space-lg);
+      font-style: italic;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="app help-container">
+
+    <header class="help-header">
+      <h1>歡迎光臨，調酒時間到了</h1>
+      <p class="help-intro">
+        嘿，坐吧。看你一臉疲憊，是不是又被字型選擇搞得焦頭爛額？<br>
+        別擔心，這裡沒有選擇障礙，只有剛剛好的配方。<br>
+        告訴我你今天想要什麼感覺，剩下的交給我。
+      </p>
+    </header>
+
+    <main>
+      <section class="help-section">
+        <h2>怎麼點酒？</h2>
+        <p>很簡單，跟點調酒一樣：</p>
+        <ul>
+          <li><strong>說出你的感覺</strong> — 在輸入框打字，比如「奢華」、「可愛」、「我今天很叛逆」</li>
+          <li><strong>按下調酒</strong> — 點擊按鈕或按 Enter，看我表演</li>
+          <li><strong>品嚐成果</strong> — 預覽區會顯示我為你調配的字型組合</li>
+          <li><strong>試試口感</strong> — 直接點擊預覽文字，換成你自己的文案測試</li>
+          <li><strong>打包帶走</strong> — 滿意的話，點 Copy CSS，整組配方帶回家</li>
+        </ul>
+        <p>懶得打字？下面有快速標籤，點一下就好。我懂，有時候人就是懶。</p>
+      </section>
+
+      <section class="help-section">
+        <h2>今日酒單</h2>
+        <p>本店提供六種招牌特調，每杯都是<strong>中英文字型組合</strong>，自動適配混排文字：</p>
+        <div class="recipe-grid">
+          <div class="recipe-item">
+            <strong>金萃奢華 The Luxury</strong>
+            <span>Playfair Display + 思源宋體。斜體襯線、加大字距、金色點綴。適合想裝高級的場合。</span>
+          </div>
+          <div class="recipe-item">
+            <strong>矽谷脈動 The Tech Pro</strong>
+            <span>Inter + 思源黑體。緊縮字距、冷白色調。讓你的 PPT 看起來像剛拿到 A 輪。</span>
+          </div>
+          <div class="recipe-item">
+            <strong>粉紅泡泡 The Bubble Pop</strong>
+            <span>Fredoka + 快樂體。圓體、微微傾斜、粉嫩配色。可愛到會讓人想捏臉的那種。</span>
+          </div>
+          <div class="recipe-item">
+            <strong>墨香書卷 The Editorial</strong>
+            <span>Lora + 思源宋體。優雅襯線、舒適行高。假裝自己很有文化的最佳選擇。</span>
+          </div>
+          <div class="recipe-item">
+            <strong>霓虹新創 The Neon Startup</strong>
+            <span>Space Grotesk + 思源黑體。幾何字體、螢光綠。讓投資人覺得你很有 vision。</span>
+          </div>
+          <div class="recipe-item">
+            <strong>街頭塗鴉 The Street Art</strong>
+            <span>Bebas Neue + 青刻黃油體。全大寫、超寬字距、霓虹粉。適合不想乖乖聽話的時候。</span>
+          </div>
+        </div>
+        <p class="preview-note">
+          💬 預覽文案刻意混入英文，不是要你寫晶晶體，是讓你一眼看出中英文字型搭配的效果。實際使用時，寫你自己的文案就好。
+        </p>
+      </section>
+
+      <section class="help-section">
+        <h2>關於配方</h2>
+        <p>
+          你拿到的 CSS 是完整可用的，包含 Google Fonts 的載入連結。
+          直接貼到你的專案裡就能用，不用謝。
+        </p>
+        <p>
+          如果你想要更進階的中文字體，頁面下方有「推薦使用字體」區塊，
+          那些是需要自己下載的開源好貨，值得一試。
+        </p>
+        <div class="warning-box">
+          <p>
+            ⚠️ 小提醒：「粉紅泡泡」和「街頭塗鴉」用的是簡體中文字體，
+            部分繁體字可能會缺字。不過別緊張，系統會自動用思源字體補上，
+            不會出現方塊或亂碼，只是視覺上可能有點不一致。
+          </p>
+        </div>
+      </section>
+
+      <section class="help-section">
+        <h2>調酒師的碎碎念</h2>
+        <p>
+          字型就像調酒，同樣的基底，加上不同的手法，能調出完全不同的風味。
+        </p>
+        <p>
+          <em>Playfair Display</em> 加上斜體和寬鬆字距，瞬間從普通襯線變奢華精品。<br>
+          <em>Inter</em> 搭配緊縮字距，立刻有了矽谷科技感。<br>
+          <em>Fredoka</em> 稍微歪一點，俏皮感就出來了。
+        </p>
+        <p>
+          好的設計不一定需要昂貴的付費字型。<br>
+          懂得調配，Google Fonts 也能調出米其林級的視覺饗宴。
+        </p>
+      </section>
+    </main>
+
+    <footer class="help-footer">
+      <a href="index.html" class="back-link">
+        <span>← 回去調酒</span>
+      </a>
+      <p class="signature">— 你的字型調酒師，隨時待命</p>
+    </footer>
+
+  </div>
+</body>
+</html>

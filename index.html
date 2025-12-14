@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Font Mixer 字型調酒師 - 基於氛圍的字型配對工具，輸入感覺，調製出你的視覺雞尾酒">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self';">
+  <title>Font Mixer 字型調酒師</title>
+
+  <!-- Google Fonts Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fredoka:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Space+Grotesk:wght@400;500;600;700&family=ZCOOL+KuaiLe&family=ZCOOL+QingKe+HuangYou&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">🍸</span>
+        <h1 class="logo-text">Font Mixer</h1>
+        <span class="logo-subtitle">字型調酒師</span>
+      </div>
+      <p class="tagline">輸入你的感覺，調製專屬的視覺雞尾酒</p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Shaker Section (Input) -->
+      <section class="shaker-section">
+        <div class="shaker" id="shaker">
+          <label for="vibe-input" class="shaker-label">今天想要什麼感覺？</label>
+          <div class="input-wrapper">
+            <input
+              type="text"
+              id="vibe-input"
+              class="vibe-input"
+              placeholder="試試看：奢華、可愛、科技感、文青..."
+              autocomplete="off"
+            >
+            <button type="button" class="mix-btn" id="mix-btn">
+              <span class="mix-btn-text">調酒</span>
+              <span class="mix-btn-icon">🎲</span>
+            </button>
+          </div>
+          <div class="quick-tags">
+            <button type="button" class="tag" data-vibe="奢華">奢華</button>
+            <button type="button" class="tag" data-vibe="科技">科技</button>
+            <button type="button" class="tag" data-vibe="可愛">可愛</button>
+            <button type="button" class="tag" data-vibe="文青">文青</button>
+            <button type="button" class="tag" data-vibe="新創">新創</button>
+            <button type="button" class="tag" data-vibe="街頭">街頭</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Coaster Section (Preview) -->
+      <section class="coaster-section">
+        <div class="coaster" id="coaster">
+          <div class="coaster-glow"></div>
+          <div class="preview-card" id="preview-card">
+            <h2 class="preview-title" id="preview-title" contenteditable="true">在這裡輸入標題</h2>
+            <p class="preview-body" id="preview-body" contenteditable="true">這是內文的預覽區域，你可以直接點擊編輯，測試不同的文字效果。Font Mixer 會根據你選擇的氛圍，調配出最適合的字型組合。</p>
+          </div>
+          <div class="recipe-name" id="recipe-name">等待調酒中...</div>
+          <p class="font-combo-note">✨ 每個配方皆為中英文字型組合，自動適配混排文字</p>
+        </div>
+      </section>
+
+      <!-- Recipe Section (CSS Output) -->
+      <section class="recipe-section">
+        <div class="recipe" id="recipe">
+          <div class="recipe-header">
+            <h3 class="recipe-title">📋 配方單</h3>
+            <button type="button" class="copy-btn" id="copy-btn">
+              <span class="copy-btn-text">Copy CSS</span>
+              <span class="copy-btn-icon">📋</span>
+            </button>
+          </div>
+          <div class="recipe-content">
+            <pre class="recipe-code" id="recipe-code">/* 選擇一種氛圍開始調酒 */</pre>
+          </div>
+          <div class="recipe-fonts" id="recipe-fonts">
+            <!-- Font links will be injected here -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Recommended Fonts Section -->
+      <section class="recommend-section">
+        <details class="recommend-panel">
+          <summary class="recommend-title">💡 推薦使用字體（進階選擇）</summary>
+          <div class="recommend-content">
+            <p class="recommend-intro">以下是優秀的開源中文字體，需要自行下載託管，但效果更佳：</p>
+            <ul class="recommend-list">
+              <li>
+                <strong>jf open 粉圓</strong> - 可愛親切的圓體
+                <a href="https://justfont.com/huninn/" target="_blank" rel="noopener">官網</a> |
+                <a href="https://github.com/justfont/open-huninn-font" target="_blank" rel="noopener">GitHub</a>
+              </li>
+              <li>
+                <strong>Taipei Sans 台北黑體</strong> - 更符合繁中字形的黑體
+                <a href="https://github.com/max32002/taipei-sans-tc" target="_blank" rel="noopener">GitHub</a>
+              </li>
+              <li>
+                <strong>芫荽 Iansui</strong> - 手寫楷體感，適合文青風格
+                <a href="https://github.com/ButTaiwan/iansui" target="_blank" rel="noopener">GitHub</a>
+              </li>
+              <li>
+                <strong>全字庫正黑體/宋體</strong> - 教育部釋出，政府專案適用
+                <a href="https://www.cns11643.gov.tw/pageFont.aspx" target="_blank" rel="noopener">官網</a>
+              </li>
+            </ul>
+            <p class="recommend-note">
+              ⚠️ <strong>注意：</strong>本工具使用的 ZCOOL 系列字體為簡體中文為主，部分繁體字可能缺字，系統會自動以思源字體補上。如需完整繁體支援，建議使用上述推薦字體。
+            </p>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>
+        <a href="help.html">說明文件</a>
+      </p>
+      <p class="copyright">Made with 🍸 by tznthou</p>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+      <span class="toast-message" id="toast-message"></span>
+    </div>
+  </div>
+
+  <script src="js/recipes.js"></script>
+  <script src="js/matcher.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

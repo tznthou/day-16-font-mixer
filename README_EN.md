@@ -13,11 +13,15 @@ A vibe-based font pairing tool. Enter how you feel, and the system instantly mix
 ## Features
 
 - **Vibe Input**: Enter any feeling keyword for smart font recipe matching
+- **Random Mix**: Leave input empty and hit mix for a surprise cocktail
 - **6 Curated Recipes**: Covering luxury, tech, cute, editorial, startup, and street styles
 - **Live Preview**: Shaking animation followed by instant results
 - **Editable Text**: Click preview area to test your own copy
 - **One-Click Export**: Copy complete CSS (including Google Fonts link)
+- **Separate Font Link Copy**: Copy just the Google Fonts `<link>` tag
+- **Vibe Coding Friendly**: Copy font link and paste to AI assistants (Cursor, Claude, Copilot)
 - **Quick Tags**: Click preset tags to quickly experience different styles
+- **Help Page**: Built-in bar-themed usage guide
 - **Dark Bar Aesthetic**: Modern minimalist interface with neon accents
 
 ---
@@ -60,6 +64,7 @@ npx serve .
 ```
 day-16-font-mixer/
 ├── index.html              # Main page
+├── help.html               # Help page
 ├── css/
 │   └── style.css           # Styles (dark bar theme)
 ├── js/

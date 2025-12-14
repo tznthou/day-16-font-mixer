@@ -13,11 +13,15 @@
 ## 功能特色
 
 - **氛圍輸入**：輸入任意感覺關鍵字，智慧匹配最適合的字型配方
+- **隨機調酒**：不輸入直接按調酒，隨機來一杯驚喜
 - **6 種精選配方**：涵蓋奢華、科技、可愛、文青、新創、街頭等風格
 - **即時預覽**：搖盪動畫後立即展示調配結果
 - **可編輯文字**：直接點擊預覽區，測試自己的文案
 - **一鍵匯出**：複製完整 CSS（含 Google Fonts 連結）
+- **單獨複製字型連結**：可單獨複製 Google Fonts `<link>` 標籤
+- **Vibe Coding 友善**：複製字型連結直接貼給 AI 助手（Cursor、Claude、Copilot）
 - **快速標籤**：點擊預設標籤快速體驗各種風格
+- **說明文件**：內建酒吧風格的使用說明頁面
 - **深色酒吧風格**：霓虹光點綴的現代極簡介面
 
 ---
@@ -71,10 +75,11 @@ flowchart TB
 
 | 技術 | 用途 | 備註 |
 |------|------|------|
-| Vanilla JavaScript | 狀態管理與 DOM 操作 | ES6+ 語法 |
-| Google Fonts | 字型載入 | 12 種精選字型 |
+| Vanilla JavaScript | 狀態管理與 DOM 操作 | ES6+ 語法、IIFE 封裝 |
+| Google Fonts | 字型載入 | 10 種精選字型 |
 | CSS Variables | 動態樣式綁定 | 霓虹發光、漸層效果 |
 | Clipboard API | CSS 複製功能 | 含 fallback 支援 |
+| Content Security Policy | 安全性 | 限制外部資源載入 |
 
 ---
 
@@ -134,6 +139,7 @@ npx serve .
 ```
 day-16-font-mixer/
 ├── index.html              # 主頁面
+├── help.html               # 說明文件頁面
 ├── css/
 │   └── style.css           # 樣式表（深色酒吧風格）
 ├── js/

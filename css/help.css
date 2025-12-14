@@ -1,0 +1,157 @@
+/**
+ * Help Page Specific Styles
+ * 從 help.html 內聯樣式提取，解決 CSP unsafe-inline 問題
+ */
+
+.help-container {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.help-header {
+  text-align: center;
+  padding: var(--space-2xl) 0;
+  border-bottom: 1px solid var(--bg-card);
+  margin-bottom: var(--space-2xl);
+}
+
+.help-header h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.5rem;
+  letter-spacing: 0.05em;
+  color: var(--neon-cyan);
+  margin-bottom: var(--space-md);
+}
+
+.help-intro {
+  font-size: 1.125rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  font-style: italic;
+}
+
+.help-section {
+  margin-bottom: var(--space-2xl);
+}
+
+.help-section h2 {
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 1.25rem;
+  color: var(--neon-yellow);
+  margin-bottom: var(--space-md);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.help-section h2::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 1.25rem;
+  background: var(--neon-yellow);
+  border-radius: 2px;
+}
+
+.help-section p {
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-bottom: var(--space-md);
+}
+
+.help-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.help-section li {
+  padding: var(--space-sm) 0;
+  padding-left: var(--space-lg);
+  position: relative;
+  color: var(--text-secondary);
+}
+
+.help-section li::before {
+  content: '\1F378'; /* 🍸 emoji */
+  position: absolute;
+  left: 0;
+  font-size: 0.875rem;
+}
+
+.recipe-grid {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.recipe-item {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+}
+
+.recipe-item strong {
+  color: var(--text-primary);
+  display: block;
+  margin-bottom: var(--space-xs);
+}
+
+.recipe-item span {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.preview-note {
+  margin-top: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  background: rgba(155, 93, 229, 0.1);
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.warning-box {
+  background: rgba(254, 228, 64, 0.1);
+  border: 1px solid rgba(254, 228, 64, 0.3);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+.warning-box p {
+  color: var(--neon-yellow);
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-lg);
+  background: var(--gradient-neon);
+  border-radius: var(--radius-lg);
+  color: white;
+  font-weight: 600;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  text-decoration: none;
+}
+
+.back-link:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-neon);
+  color: white;
+}
+
+.help-footer {
+  text-align: center;
+  padding: var(--space-2xl) 0;
+  border-top: 1px solid var(--bg-card);
+  margin-top: var(--space-2xl);
+}
+
+.signature {
+  margin-top: var(--space-lg);
+  font-style: italic;
+  color: var(--text-muted);
+}

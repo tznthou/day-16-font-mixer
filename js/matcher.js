@@ -34,6 +34,7 @@ const Matcher = {
   },
 
   /**
+   * [M04] 改進評分邏輯
    * 計算輸入與關鍵字的匹配分數
    * @param {string} input - 正規化後的輸入
    * @param {string[]} keywords - 配方的關鍵字陣列
@@ -45,17 +46,22 @@ const Matcher = {
     for (const keyword of keywords) {
       const normalizedKeyword = keyword.toLowerCase();
 
-      // 完全匹配：3 分
+      // 完全匹配：5 分（最高優先）
       if (input === normalizedKeyword) {
+        score += 5;
+        continue; // 避免重複計分
+      }
+
+      // 輸入包含關鍵字：3 分（關鍵字需至少 2 字元）
+      if (input.includes(normalizedKeyword) && normalizedKeyword.length >= 2) {
         score += 3;
+        continue;
       }
-      // 包含匹配：2 分
-      else if (input.includes(normalizedKeyword)) {
-        score += 2;
-      }
-      // 部分匹配（關鍵字在輸入中的任何位置）：1 分
-      else if (normalizedKeyword.includes(input) && input.length >= 2) {
+
+      // 關鍵字包含輸入（部分匹配）：1 分（輸入需至少 3 字元避免誤判）
+      if (normalizedKeyword.includes(input) && input.length >= 3) {
         score += 1;
+        continue;
       }
     }
 

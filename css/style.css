@@ -675,3 +675,26 @@ button {
     align-items: flex-start;
   }
 }
+
+/* --- [L05] Keyboard Navigation Focus Styles --- */
+.mix-btn:focus-visible,
+.copy-btn:focus-visible,
+.copy-font-btn:focus-visible {
+  outline: 2px solid var(--neon-cyan);
+  outline-offset: 2px;
+}
+
+.tag:focus-visible {
+  outline: 2px solid var(--neon-yellow);
+  outline-offset: 2px;
+}
+
+.vibe-input:focus-visible {
+  outline: 2px solid var(--neon-cyan);
+  outline-offset: 2px;
+}
+
+.back-link:focus-visible {
+  outline: 2px solid var(--neon-cyan);
+  outline-offset: 2px;
+}
